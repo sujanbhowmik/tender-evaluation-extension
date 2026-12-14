@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>টেন্ডার শীট বিল্ডার</title><link rel="stylesheet" href="app.css"></head><body>
+
+
+<div class="wrap">
+  <header>
+    <h1>টেন্ডার যাচাই-বাছাই শীট বিল্ডার</h1>
+    <p class="lead">Tender Opening Report PDF আপলোড করুন। তথ্য পড়ে আপনার টেমপ্লেটে বসিয়ে Excel ফাইল তৈরি হবে।</p>
+  </header>
+
+  <section class="card">
+    <div class="step"><i>1</i>PDF আপলোড</div>
+    <label class="drop" id="drop" for="file">
+      <b>PDF বেছে নিন বা এখানে ছেড়ে দিন</b>
+      <span id="fname">Tender Opening Report (.pdf)</span>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <p class="msg bad" id="err" hidden role="alert"></p>
+    <p class="msg" id="busy" hidden>PDF পড়া হচ্ছে…</p>
+  </section>
+
+  <section class="card" id="s2" hidden>
+    <div class="step"><i>2</i>তথ্য মিলিয়ে নিন</div>
+    <div class="meta">
+      <div><small>TENDER ID</small><b id="mId"></b></div>
+      <div><small>দরদাতার সংখ্যা</small><b id="mN"></b></div>
+      <div style="grid-column:1/-1"><small>কাজের নাম</small><b id="mBrief" style="font-family:var(--sans);font-weight:500"></b></div>
+    </div>
+    <div class="fields">
+      <label for="oce">Official Cost Estimate (টাকা)
+        <input id="oce" type="text" inputmode="decimal" placeholder="যেমন 1412649886.48" autocomplete="off">
+        <small>এটি PDF-এ থাকে না, তাই নিজে দিন।</small></label>
+      <label for="lbl">শীটের লেবেল
+        <input id="lbl" type="text" autocomplete="off">
+        <small>Excel-এর উপরের ডান ঘরে বসবে।</small></label>
+    </div>
+    <fieldset class="nppi">
+      <legend>NPPI (X NPPI)</legend>
+      <label for="nppi">NPPI অনুপাত (ratio)
+        <input id="nppi" type="text" inputmode="decimal" value="0.92" autocomplete="off">
+        <small>e-GP থেকে পাওয়া মান লিখুন, যেমন 0.9168। ডিফল্ট 0.92 (আপনার টেমপ্লেটের নিয়ম)। ২৮ দিনে কোনো Notice of Award না থাকলে 1।</small></label>
+      <p class="hint" id="nppiAutoVal"></p>
+    </fieldset>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>দরদাতা</th><th class="n">ছাড়ের আগে</th><th class="n">ছাড় %</th><th class="n">ছাড়ের পরে (শীটে যাবে)</th><th>অবস্থা</th></tr></thead>
+      <tbody id="tb"></tbody></table></div>
+    <div class="sum" id="sum" hidden>
+      <div><small>ভারযুক্ত গড় (X)</small><b id="vX"></b></div>
+      <div><small>Weighted SD</small><b id="vSD"></b></div>
+      <div><small>সর্বনিম্ন গ্রহণযোগ্য দরসীমা</small><b id="vT"></b></div>
+    </div>
+    <p class="hint">অবস্থা ও হিসাব এখানে আগাম দেখানো হয়েছে। Excel-এ একই সূত্র থাকে, তাই ঘর বদলালে নিজে হিসাব হবে।</p>
+  </section>
+
+  <section class="card" id="s3" hidden>
+    <div class="step"><i>3</i>Excel ডাউনলোড</div>
+    <div><button class="btn" id="dl" type="button" disabled>Excel (.xlsx) ডাউনলোড করুন</button></div>
+    <p class="msg" id="dmsg" hidden></p>
+  </section>
+</div>
+
+
+<script src="lib/pdf.min.js"></script>
+<script src="lib/exceljs.min.js"></script>
+<script src="template.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body></html>
